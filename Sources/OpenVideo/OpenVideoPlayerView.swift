@@ -41,7 +41,7 @@ public final class OpenVideoPlayerView: UIView {
         layer.addSublayer(playerLayer)
         NotificationCenter.default.addObserver(
             self,
-            selector: #selector(itemDidEnd),
+            selector: #selector(itemDidEnd(_:)),
             name: .AVPlayerItemDidPlayToEndTime,
             object: nil
         )
@@ -96,6 +96,7 @@ public final class OpenVideoPlayerView: UIView {
         currentVideoId = id
         firedQuartiles.removeAll()
         contentStarted = false
+        previewWork?.cancel()
         let preview = runtime.config.isPreviewCTA
         let stream = try await api.fetchPlay(videoId: id, preview: preview)
         let pageURL = PixelContract.watchOnSiteURL(hostname: runtime.hostname, videoId: id).absoluteString
@@ -182,7 +183,9 @@ public final class OpenVideoPlayerView: UIView {
         fireContentPixel(event.rawValue)
     }
 
-    @objc private func itemDidEnd() {
+    @objc private func itemDidEnd(_ notification: Notification) {
+        // The observer hears every player in the app, including the IMA ad player.
+        guard let item = notification.object as? AVPlayerItem, item === player.currentItem else { return }
         fireContentPixel(PixelContract.ContentEvent.viewedEnd.rawValue)
         fireContentPixel(PixelContract.ContentEvent.completed.rawValue)
         guard let runtime = try? OpenVideo.requireState() else { return }
