@@ -16,7 +16,7 @@ To rerun the Release workflow for an existing tag, use Actions → Release → R
 
 ## Install in an app
 
-Use Swift Package Manager with `https://github.com/ezoic/open-video-swift-sdk`, OpenVideo 0.2.0 or later, and iOS 15 or later. Add the `OpenVideo` product.
+Use Swift Package Manager with `https://github.com/ezoic/open-video-swift-sdk`, OpenVideo 0.2.1 or later, and iOS 15 or later. Add the `OpenVideo` product.
 
 Before calling `OpenVideo.configure(domain:)`, an app that uses Ezoic Ads elsewhere or manages its own consent must initialize `EzoicAds` with the same domain. Other apps call `EzoicAds.shared.presentConsentIfRequired(from:)` from the first screen after configuration succeeds. See [Configure and play](README.md#configure-and-play) for the app setup and the consent flow.
 
